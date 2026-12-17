@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #F4F0E8;
+  --color-stone: #D5C8B6;
+  --color-taupe: #A38D73;
+  --color-umber: #282820;
+  --color-olive: #777D65;
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F4F0E8;
+    color: #282820;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #F4F0E8;
+    color: #282820;
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-editorial {
+    font-family: var(--font-serif);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    .hero-image-settle,
+    .hero-text-settle {
+      animation: none !important;
+      transform: none !important;
+    }
+  }
+
+  :focus-visible {
+    outline: 1.5px solid #A38D73;
+    outline-offset: 3px;
+  }
+}
+
+@keyframes heroImageSettle {
+  from {
+    transform: scale(1.035);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes heroTextSettle {
+  from {
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-image-settle {
+  animation: heroImageSettle 1.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform;
+}
+
+.hero-text-settle {
+  animation: heroTextSettle 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
